@@ -1,0 +1,86 @@
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #a9dc22;outline-offset:3px}
+.btn{transition:background-color .2s,color .2s,border-color .2s}
+.btn-lime:hover{background:#c4f23f!important}
+.btn-line:hover{border-color:#a9dc22!important;color:#a9dc22!important}
+.navlink{transition:color .2s}.navlink:hover{color:#a9dc22!important}
+.shot{overflow:hidden}.shot img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a:hover .shot img,.shot:hover img{transform:scale(1.05)}
+.strip{transition:background-color .25s}
+.strip:hover{background:#1b2115!important}
+.strip .thumb{transition:width .35s cubic-bezier(.2,.7,.2,1)}
+.strip:hover .thumb{width:300px!important}
+.led::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.2) 20%,transparent 23%);background-size:3px 3px;pointer-events:none}
+.mob{display:none!important}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+
+/* LED wall: five projects, 5s each */
+@keyframes wall{0%{opacity:0}3%{opacity:1}20%{opacity:1}23%{opacity:0}100%{opacity:0}}
+.slide{animation:wall 25s linear infinite}
+/* logo strips */
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.run{animation:run 60s linear infinite}.run.back{animation-direction:reverse;animation-duration:72s}
+/* map */
+@keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(3.2);opacity:0}}
+.ping{animation:ping 2.8s ease-out infinite}
+
+/* Opening, 3.2s: signal line, logo, house lights */
+@keyframes o-out{0%,76%{opacity:1;visibility:visible}99%{opacity:0;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes o-gone{from{opacity:1}to{opacity:0}}
+@keyframes o-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes o-badge{from{transform:scaleY(.02);opacity:0}15%{opacity:1}to{transform:scaleY(1);opacity:1}}
+@keyframes o-fade{from{opacity:0}to{opacity:1}}
+@keyframes o-beam{0%{opacity:0}20%{opacity:.7}30%{opacity:.15}100%{opacity:1}}
+@keyframes o-wall{from{filter:brightness(.05)}to{filter:brightness(1)}}
+.o-overlay{animation:o-out 3.3s linear both}
+.o-art{animation:o-gone .25s 2.3s both}
+.o-signal{stroke-dasharray:1;animation:o-draw .85s cubic-bezier(.5,0,.3,1) both}
+.o-badge{transform-box:fill-box;transform-origin:center;animation:o-badge .45s .75s cubic-bezier(.2,.8,.2,1) both}
+.o-mark{stroke-dasharray:1;animation:o-draw 1s .95s cubic-bezier(.5,0,.3,1) both}
+.o-tail{animation:o-fade .2s 1.8s both}
+.o-tag{animation:o-fade .5s 1.75s both}
+.o-beam{animation:o-beam .9s 2.6s both}
+.o-beam.b2{animation-delay:2.8s}.o-beam.b3{animation-delay:3s}
+
+@media (max-width:1240px){
+ .desk{display:none!important}.mob{display:block!important}
+}
+@media (max-width:1080px){
+ .hero{grid-template-columns:minmax(0,1fr)!important;gap:56px!important;padding-top:32px!important}
+ .split{grid-template-columns:minmax(0,1fr)!important;gap:36px!important}
+ .beams{opacity:.4}
+ .c4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:760px){
+ .h1{font-size:42px!important}.h2{font-size:32px!important}
+ .brandgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .c1{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px 14px!important}
+ .c3,.c2{grid-template-columns:minmax(0,1fr)!important}
+ .wide{grid-column:auto!important}
+ .pad{padding-top:64px!important;padding-bottom:64px!important}
+ .strip{grid-template-columns:minmax(0,1fr) 96px!important;gap:16px!important}
+ .strip .say{grid-column:1/-1;order:3}
+ .strip .thumb,.strip:hover .thumb{width:96px!important;height:64px!important}
+ .steps{grid-template-columns:minmax(0,1fr)!important}
+ .logos{width:1500px!important}
+ .row{flex-direction:column!important;align-items:flex-start!important}
+}
+@media (prefers-reduced-motion:reduce){
+ .slide,.run,.ping,.o-art,.o-signal,.o-badge,.o-mark,.o-tail,.o-tag,.o-beam{animation:none!important}
+ .o-overlay{display:none!important}.shot img,.strip .thumb{transition:none!important}
+}
+
+/* Products page: every part reads the time --t (seconds) from the scene; with no --t it rests assembled */
+@keyframes pt{from{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}18%{opacity:1}to{transform:none;opacity:1}}
+@keyframes gl{from{opacity:0}35%{opacity:.8}50%{opacity:.25}to{opacity:1}}
+@keyframes wr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.pt,.gl,.wr{animation-play-state:paused;animation-fill-mode:both;animation-delay:calc((var(--s) - var(--t,99))*1s)}
+.pt{animation-name:pt;animation-duration:.9s;animation-timing-function:cubic-bezier(.16,.84,.3,1);transform-box:fill-box;transform-origin:center}
+.gl{animation-name:gl;animation-duration:.8s;animation-timing-function:linear}
+.wr{stroke-dasharray:1;animation-name:wr;animation-duration:.7s;animation-timing-function:ease-in-out}
+.rng{-webkit-appearance:none;appearance:none;height:44px;background:transparent;cursor:pointer}
+.rng::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#56633f}
+.rng::-moz-range-track{height:6px;border-radius:3px;background:#56633f}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:9px;background:#a9dc22;border:0}
+.rng::-moz-range-thumb{width:28px;height:28px;border-radius:9px;background:#a9dc22;border:0}
